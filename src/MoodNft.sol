@@ -5,7 +5,7 @@ import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
 import {Base64} from "@openzeppelin/contracts/utils/Base64.sol";
 
 contract MoodNft is ERC721 {
-    error MoodNft__CantFlipMoodIfNotOwner;
+    error MoodNft__CantFlipMoodIfNotOwner();
 
     uint256 private sTokenCounter;
     string private sSadSvg;
@@ -36,10 +36,10 @@ contract MoodNft is ERC721 {
         // Only want the owner of NFT to change the mood.
         _checkAuthorized(owner, msg.sender, tokenId);
 
-        if (s_tokenIdToMood[tokenId] == Mood.HAPPY) {
-            s_tokenIdToMood[tokenId] = Mood.SAD;
+        if (sTokenIdToMood[tokenId] == Mood.HAPPY) {
+            sTokenIdToMood[tokenId] = Mood.SAD;
         } else {
-            s_tokenIdToMood[tokenId] = Mood.HAPPY;
+            sTokenIdToMood[tokenId] = Mood.HAPPY;
         }
     }
 
